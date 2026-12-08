@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#140d2b">
+<title>سَمْرة — غرفة اللعبة</title>
+<style>
+:root{--bg:#0f0a22;--ink:#f7f2ff;--mute:rgba(247,242,255,.62);--line:rgba(255,255,255,.14);--gold:#ffcf5c;--gold2:#f5a524;--t0:#2ec4b6;--t1:#ff7a59;--good:#3ddc84;--bad:#ff4d6d}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:'Segoe UI',Tahoma,system-ui,sans-serif;color:var(--ink);background:radial-gradient(120% 60% at 50% 0%,#2a1c5c,transparent 70%),linear-gradient(180deg,#1b1442,var(--bg));min-height:100dvh;display:flex;flex-direction:column;user-select:none}
+button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;padding-top:max(14px,env(safe-area-inset-top))}
+.logo{font-size:24px;font-weight:900;background:linear-gradient(180deg,#fff4d6,#ffcf5c 60%,#d98a1c);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:4px}
+.st{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);font-weight:700}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--bad);box-shadow:0 0 10px var(--bad)}.dot.on{background:var(--good);box-shadow:0 0 10px var(--good)}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:10px 20px 30px;padding-bottom:max(30px,env(safe-area-inset-bottom));gap:16px;animation:in .35s ease-out}
+@keyframes in{from{transform:translateY(12px);opacity:.4}}
+.who{text-align:center;color:var(--mute);font-size:14px}
+.ic{font-size:76px;text-align:center;line-height:1.2}
+h1{font-size:30px;font-weight:900;text-align:center;line-height:1.4}
+p.t{font-size:18px;text-align:center;color:var(--mute);line-height:1.7}
+input{width:100%;padding:16px 18px;border-radius:18px;border:1.5px solid var(--line);background:rgba(0,0,0,.3);font-size:20px;color:var(--ink);text-align:center;outline:none;font-family:inherit}
+input:focus{border-color:var(--gold)}
+.btn{width:100%;padding:17px;border-radius:20px;font-size:21px;font-weight:800;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.p{background:linear-gradient(135deg,#ffe08a,var(--gold) 45%,var(--gold2));color:#2a1a00;box-shadow:0 10px 30px rgba(245,165,36,.35)}
+.btn:disabled{opacity:.35}
+.btn.ok{background:rgba(61,220,132,.22);box-shadow:inset 0 0 0 2px var(--good)}.btn.no{background:rgba(255,77,109,.2);box-shadow:inset 0 0 0 2px var(--bad)}
+.opts{display:grid;gap:10px}
+.opt{padding:16px;border-radius:18px;font-size:20px;font-weight:700;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1.5px var(--line);transition:transform .1s}
+.opt:active{transform:scale(.98)}.opt.sel{background:rgba(255,207,92,.2);box-shadow:inset 0 0 0 2.5px var(--gold)}
+.opt.t0{box-shadow:inset 0 0 0 2px var(--t0)}.opt.t1{box-shadow:inset 0 0 0 2px var(--t1)}
+.card{border-radius:30px;padding:34px 22px;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center;min-height:300px;justify-content:center;box-shadow:inset 0 0 0 2px rgba(255,255,255,.15),0 20px 60px rgba(0,0,0,.45)}
+.card.red{background:linear-gradient(160deg,#7a1028,#2a0510)}.card.blue{background:linear-gradient(160deg,#2c4fb0,#0f1c44)}.card.green{background:linear-gradient(160deg,#137a55,#06301f)}.card.gold{background:linear-gradient(160deg,#7a5410,#2a1c05)}.card.gray{background:linear-gradient(160deg,#3b3460,#1a1533)}
+.card .big{font-size:40px;font-weight:900;line-height:1.3}
+.card.hide{background:repeating-linear-gradient(45deg,#2a1f66 0 14px,#251b5c 14px 28px)}
+.card.hide .q{font-size:90px;font-weight:900;color:var(--gold)}
+.buzz{width:min(78vw,320px);aspect-ratio:1;margin:0 auto;border-radius:50%;font-size:44px;font-weight:900;color:#fff;box-shadow:inset 0 -12px 0 rgba(0,0,0,.25),0 20px 60px rgba(0,0,0,.5);transition:transform .08s}
+.buzz:active{transform:scale(.94)}.buzz.t0{background:radial-gradient(circle at 40% 30%,#7fe8dd,#14857b)}.buzz.t1{background:radial-gradient(circle at 40% 30%,#ffc2a8,#d4532e)}
+.buzz:disabled{opacity:.4}
+.stmt{padding:18px;border-radius:20px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line);font-size:19px;font-weight:700;text-align:center;line-height:1.7}
+.spin{width:46px;height:46px;border-radius:50%;border:4px solid rgba(255,255,255,.15);border-top-color:var(--gold);margin:0 auto;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<header><div class="logo">سَمْرة</div><div class="st"><span id="room"></span><i class="dot" id="dot"></i></div></header>
+<main id="m"><div class="spin"></div><p class="t">جاري الاتصال بالغرفة..</p></main>
+<script src="net.js"></script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=new URLSearchParams(location.search),ROOM=(P.get('r')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const H=new URLSearchParams(location.hash.slice(1)),KRAW=H.get('k');
+let KEY=null,CLI=null,me=localStorage.getItem('samra_pid_'+ROOM),myName=localStorage.getItem('samra_name')||'',lastView=null,heard=false;
+if(!me){me=SNET.rand(10);localStorage.setItem('samra_pid_'+ROOM,me)}
+$('#room').textContent=ROOM?'غرفة '+ROOM:'';
+function vib(){try{navigator.vibrate&&navigator.vibrate(35)}catch{}}
+async function send(o){o.pid=me;CLI.publish(SNET.base(ROOM)+'up',await SNET.enc(KEY,o))}
+function act(id,val){send({t:'act',id,val})}
+
+function show(v){lastView=v;const m=$('#m');m.style.animation='none';void m.offsetWidth;m.style.animation='';
+  const who=myName?`<p class="who">${esc(myName)}</p>`:'';
+  if(v.v==='join'){m.innerHTML=`<div class="ic">👋</div><h1>أهلًا فيك!</h1><p class="t">${esc(v.text||'اكتب اسمك عشان تدخل الغرفة')}</p><input id="nm" maxlength="18" placeholder="اسمك" value="${esc(myName)}"><button class="btn p" id="go">دخول ←</button>`;
+    const go=()=>{const n=$('#nm').value.trim();if(!n)return;myName=n;localStorage.setItem('samra_name',n);$('#go').disabled=true;send({t:'join',name:n})};
+    $('#go').onclick=go;$('#nm').onkeydown=e=>{if(e.key==='Enter')go()};return}
+  if(v.v==='msg'){m.innerHTML=`${who}<div class="ic">${v.icon||'⏳'}</div><h1>${esc(v.title)}</h1>${v.text?`<p class="t">${esc(v.text)}</p>`:''}${v.stmt?`<div class="stmt">${esc(v.stmt)}</div>`:''}`;return}
+  if(v.v==='card'){let open=false;const draw=()=>{m.innerHTML=`${who}${open?`<div class="card ${v.theme||'gray'}"><div class="ic">${v.icon}</div>${v.sub?`<p class="t" style="color:#fff">${esc(v.sub)}</p>`:''}<div class="big">${esc(v.title)}</div><p class="t" style="color:rgba(255,255,255,.85)">${esc(v.text||'')}</p></div><button class="btn" id="tg">🙈 خبّها</button>`
+      :`<div class="card hide"><div class="q">؟</div><p class="t">${esc(v.hint||'لا أحد يطالع جوالك 👀')}</p></div><button class="btn p" id="tg">👁 اكشف</button>`}`;$('#tg').onclick=()=>{open=!open;draw()}};draw();return}
+  if(v.v==='pick'){let sel=null;
+    m.innerHTML=`${who}${v.icon?`<div class="ic" style="font-size:56px">${v.icon}</div>`:''}<h1>${esc(v.title)}</h1>${v.text?`<p class="t">${esc(v.text)}</p>`:''}${v.stmt?`<div class="stmt">${esc(v.stmt)}</div>`:''}
+      <div class="opts">${v.opts.map(([val,label,cls])=>`<button class="${v.big?'btn':'opt'} ${cls||''}" data-v="${esc(JSON.stringify(val))}">${esc(label)}</button>`).join('')}</div>${v.instant?'':`<button class="btn p" id="ok" disabled>${esc(v.btn||'تأكيد')}</button>`}`;
+    m.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const val=JSON.parse(b.dataset.v);
+      if(v.instant){m.querySelectorAll('[data-v]').forEach(x=>x.disabled=true);b.classList.add('sel');act(v.id,val);vib();return}
+      m.querySelectorAll('[data-v]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=val;$('#ok').disabled=false});
+    if(!v.instant)$('#ok').onclick=()=>{$('#ok').disabled=true;m.querySelectorAll('[data-v]').forEach(x=>x.disabled=true);act(v.id,sel);vib()};return}
+  if(v.v==='buzz'){m.innerHTML=`${who}${v.stmt?`<div class="stmt">${esc(v.stmt)}</div>`:''}<button class="buzz t${v.team}" id="bz">اضغط!</button><p class="t">${esc(v.text||'أسرع واحد يضغط ياخذ الدور')}</p>`;
+    $('#bz').onclick=()=>{$('#bz').disabled=true;act(v.id,1);vib()};return}
+}
+
+async function start(){
+  if(!ROOM){show({v:'msg',icon:'🔗',title:'الرابط ناقص',text:'صوّر الباركود اللي على شاشة الكمبيوتر من جديد'});return}
+  try{KEY=KRAW?await SNET.key(SNET.ub64(KRAW)):null}catch{KEY=null}
+  CLI=new SNET.Client(async(topic,msg)=>{let o;try{o=await SNET.dec(KEY,msg)}catch{return}heard=true;if(o.view){vib();show(o.view)}},
+    ok=>{$('#dot').classList.toggle('on',ok);if(ok)send({t:'hello'})});
+  CLI.subscribe(SNET.base(ROOM)+'d/'+me);CLI.subscribe(SNET.base(ROOM)+'all');
+  setTimeout(()=>{if(!heard)show({v:'msg',icon:'🔍',title:'ما لقينا الغرفة',text:'تأكد إن اللعبة مفتوحة على شاشة الكمبيوتر، وصوّر الباركود من جديد'})},9000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CLI.ok)send({t:'hello'})});
+  try{navigator.wakeLock&&await navigator.wakeLock.request('screen')}catch{}
+}
+start();
+</script>
+</body>
+</html>
