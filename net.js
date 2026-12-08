@@ -41,11 +41,14 @@ const SNET=(()=>{
   const ub64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-s.length%4)%4)),c=>c.charCodeAt(0));
   const canCrypt=!!(window.crypto&&crypto.subtle);
   async function key(raw){return canCrypt&&raw?crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']):null}
+  /* مفتاح مأخوذ من رمز الغرفة نفسه: يكفي الرمز (أو الرابط القصير) عشان تدخل */
+  async function roomKey(room){if(!canCrypt||!room)return null;
+    const h=await crypto.subtle.digest('SHA-256',te.encode('samra-room-key/v1/'+room));return key(new Uint8Array(h))}
   async function enc(k,obj){const s=JSON.stringify(obj);if(!k)return 'p'+s;
     const iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,te.encode(s)));
     const o=new Uint8Array(12+ct.length);o.set(iv);o.set(ct,12);return 'e'+b64(o)}
   async function dec(k,s){if(s[0]==='p')return JSON.parse(s.slice(1));if(!k)throw 0;const b=ub64(s.slice(1));
     return JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))))}
   const rand=n=>{const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';const r=crypto.getRandomValues(new Uint8Array(n));for(const x of r)s+=a[x%a.length];return s};
-  return {Client,key,enc,dec,b64,ub64,rand,canCrypt,base:room=>'samra-play/v1/'+room+'/'};
+  return {Client,key,roomKey,enc,dec,b64,ub64,rand,canCrypt,base:room=>'samra-play/v1/'+room+'/'};
 })();

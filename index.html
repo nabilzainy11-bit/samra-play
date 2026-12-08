@@ -78,13 +78,18 @@ function show(v){lastView=v;const m=$('#m');m.style.animation='none';void m.offs
     $('#bz').onclick=()=>{$('#bz').disabled=true;act(v.id,1);vib()};return}
 }
 
+function askCode(err){const m=$('#m');
+  m.innerHTML=`<div class="ic">🔑</div><h1>اكتب رمز الغرفة</h1><p class="t">${err?'<span style="color:var(--bad)">'+esc(err)+'</span>':'الرمز مكتوب على شاشة الكمبيوتر تحت الباركود'}</p>
+  <input id="cd" maxlength="8" placeholder="K7QH3" autocomplete="off" autocapitalize="characters" spellcheck="false" style="letter-spacing:6px;direction:ltr;font-weight:800"><button class="btn p" id="go">دخول ←</button>`;
+  const go=()=>{const c=$('#cd').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length<4){askCode('الرمز ناقص، تأكد منه');return}location.search='?r='+c};
+  $('#go').onclick=go;$('#cd').onkeydown=e=>{if(e.key==='Enter')go()};$('#cd').focus()}
 async function start(){
-  if(!ROOM){show({v:'msg',icon:'🔗',title:'الرابط ناقص',text:'صوّر الباركود اللي على شاشة الكمبيوتر من جديد'});return}
-  try{KEY=KRAW?await SNET.key(SNET.ub64(KRAW)):null}catch{KEY=null}
+  if(!ROOM){askCode();return}
+  try{KEY=KRAW?await SNET.key(SNET.ub64(KRAW)):await SNET.roomKey(ROOM)}catch{KEY=null}
   CLI=new SNET.Client(async(topic,msg)=>{let o;try{o=await SNET.dec(KEY,msg)}catch{return}heard=true;if(o.view){vib();show(o.view)}},
     ok=>{$('#dot').classList.toggle('on',ok);if(ok)send({t:'hello'})});
   CLI.subscribe(SNET.base(ROOM)+'d/'+me);CLI.subscribe(SNET.base(ROOM)+'all');
-  setTimeout(()=>{if(!heard)show({v:'msg',icon:'🔍',title:'ما لقينا الغرفة',text:'تأكد إن اللعبة مفتوحة على شاشة الكمبيوتر، وصوّر الباركود من جديد'})},9000);
+  setTimeout(()=>{if(!heard)askCode('ما لقينا غرفة «'+ROOM+'».. تأكد من الرمز وإن اللعبة مفتوحة على الكمبيوتر')},9000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CLI.ok)send({t:'hello'})});
   try{navigator.wakeLock&&await navigator.wakeLock.request('screen')}catch{}
 }
