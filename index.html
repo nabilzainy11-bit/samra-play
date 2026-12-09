@@ -112,6 +112,16 @@ input.code{direction:ltr;letter-spacing:10px;font-size:26px;font-weight:800;text
 
 .stmt{position:relative;padding:22px 20px 20px;border-radius:22px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line);font-family:var(--fh);font-size:18.5px;font-weight:600;text-align:center;line-height:1.75}
 .stmt::before{content:"”";position:absolute;top:-12px;right:18px;font-family:Georgia,serif;font-size:52px;line-height:1;color:var(--gold);opacity:.7}
+/* شاشة الممثل (لا تقولها!) */
+.actCard{position:relative;margin:4px 0 18px;padding:26px 20px 24px;border-radius:26px;text-align:center;overflow:hidden;background:linear-gradient(160deg,#2a1d66,#140d36);box-shadow:inset 0 0 0 1.5px rgba(255,207,92,.45),0 24px 60px -20px rgba(0,0,0,.7)}
+.actCard::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 2px,transparent 2px 20px);pointer-events:none}
+.actType{position:relative;display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:20px;font-size:13.5px;font-weight:700;color:var(--gold);background:rgba(255,207,92,.12)}
+.actType svg{font-size:16px}
+.actT{position:relative;font-family:var(--fh);font-weight:900;font-size:34px;line-height:1.35;margin-top:12px}
+.actS{position:relative;color:var(--t2,#b9b0d6);font-size:15px;direction:ltr;margin-top:2px}
+.actRule{position:relative;display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:8px 14px;border-radius:14px;font-size:14px;font-weight:600;color:#ffd1da;background:rgba(255,77,109,.12);box-shadow:inset 0 0 0 1px rgba(255,77,109,.35)}
+.actRule svg{font-size:17px}
+
 
 .load{display:flex;flex-direction:column;align-items:center;gap:18px}
 .spin{width:52px;height:52px;border-radius:50%;background:conic-gradient(from 0deg,transparent,var(--gold));-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));animation:spin .9s linear infinite}
@@ -159,9 +169,13 @@ const IC={
   eyeOff:'<path d="M3 3l18 18"/><path d="M10.6 5.6c.5-.1.9-.1 1.4-.1 6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-2.9 3.7M6.6 6.6C4 8.3 2.5 12 2.5 12S6 18.5 12 18.5c1.8 0 3.3-.6 4.6-1.4"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
   lock:'<rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.8" r="1.3" fill="currentColor"/>',
   arrow:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  film:'<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18M3 15h18M8 4.5v4.5M16 4.5v4.5M8 15v4.5M16 15v4.5"/>',
+  tv:'<rect x="2.5" y="6" width="19" height="13" rx="2.5"/><path d="M8 2.5L12 6l4-3.5"/>',
+  micOff:'<path d="M3 3l18 18"/><path d="M9 9v2a3 3 0 0 0 5 2.2M15 10V6a3 3 0 0 0-5.7-1.3"/><path d="M5.5 11a6.5 6.5 0 0 0 10.7 5M18.5 11a6.4 6.4 0 0 1-.5 2.5M12 17.5V21M8.5 21h7"/>',
+  mask2:'<path d="M3 8.5c0-1 .8-1.5 1.8-1.5h14.4c1 0 1.8.5 1.8 1.5v2.2c0 3.2-2 5.3-4.6 5.3-1.8 0-3.1-1-4.4-3-1.3 2-2.6 3-4.4 3C5 16 3 13.9 3 10.7z"/>',
   none:'<circle cx="12" cy="12" r="8.5"/><path d="M8 12h8"/>'};
 const svg=(k,c='i')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]||IC.spark}</svg>`;
-const EMO={'👋':'join','✅':'check','🔑':'key','🔍':'search','🔗':'link','🌙':'moon','😴':'sleep','🔪':'dagger','🩺':'shield','🔎':'detect','🕵️':'detect','🗳️':'ballot','👻':'ghost','💀':'skull','🏠':'house','🫣':'mask','🎯':'target','⚡':'bolt','⏳':'hourglass','⛔':'ban','❌':'xc','🙌':'spark','😬':'alert'};
+const EMO={'🎭':'mask2','🎬':'film','📺':'tv','🤐':'micOff','👀':'eye','👋':'join','✅':'check','🔑':'key','🔍':'search','🔗':'link','🌙':'moon','😴':'sleep','🔪':'dagger','🩺':'shield','🔎':'detect','🕵️':'detect','🗳️':'ballot','👻':'ghost','💀':'skull','🏠':'house','🫣':'mask','🎯':'target','⚡':'bolt','⏳':'hourglass','⛔':'ban','❌':'xc','🙌':'spark','😬':'alert'};
 const ACC={check:'var(--good)',shield:'var(--good)',dagger:'var(--bad)',skull:'var(--bad)',ban:'var(--bad)',xc:'var(--bad)',mask:'var(--bad)',detect:'var(--blue)',search:'var(--blue)',ballot:'var(--blue)',link:'var(--blue)',moon:'var(--violet)',sleep:'var(--violet)',ghost:'var(--violet)',house:'var(--violet)',alert:'var(--t1)'};
 const icKey=e=>EMO[String(e||'').replace(/️/g,'')]||EMO[e]||'spark';
 const med=(e,cls='',acc)=>{const k=IC[e]?e:icKey(e);return `<div class="med ${cls}" style="--ac:${acc||ACC[k]||'var(--gold)'}">${svg(k)}</div>`};
@@ -181,6 +195,10 @@ function show(v){lastView=v;const m=$('#m');m.style.animation='none';void m.offs
     <div class="field">${svg('user')}<input id="nm" maxlength="18" placeholder="اسمك" value="${esc(myName)}" autocomplete="off"></div><button class="btn p" id="go">دخول ${svg('arrow')}</button>`;
     const go=()=>{const n=$('#nm').value.trim();if(!n){$('#nm').focus();return}myName=n;localStorage.setItem('samra_name',n);$('#go').disabled=true;send({t:'join',name:n})};
     $('#go').onclick=go;$('#nm').onkeydown=e=>{if(e.key==='Enter')go()};return}
+  if(v.v==='act'){m.innerHTML=`${who}<div class="actCard"><span class="actType">${svg(v.kind==='s'?'tv':'film')} ${T(v.type)} · ${T(v.cat)}</span><div class="actT">${esc(v.title)}</div>${v.sub?`<div class="actS">${esc(v.sub)}</div>`:''}<div class="actRule">${svg('micOff')} مثّلها بيدك.. بدون ولا كلمة</div></div>
+    <div class="big2"><button class="yn ok" data-a="1">${svg('tick')}جابوها</button><button class="yn no" data-a="0">${svg('x')}تخطّي</button></div>`;
+    m.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{m.querySelectorAll('[data-a]').forEach(x=>x.disabled=true);b.classList.add('sel');act('act',b.dataset.a==='1');vib()});return}
+
   if(v.v==='msg'){m.innerHTML=`${who}${med(v.icon||'⏳')}<h1>${T(v.title)}</h1>${v.text?`<p class="t">${T(v.text)}</p>`:''}${v.stmt?`<div class="stmt">${esc(v.stmt)}</div>`:''}`;return}
   if(v.v==='card'){let open=false;const draw=()=>{m.innerHTML=`${who}${open
       ?`<div class="card ${v.theme||'gray'}">${med(v.icon,'sm','inherit')}${v.sub?`<span class="tag">${T(v.sub)}</span>`:''}<div class="big">${T(v.title)}</div>${v.text?(([d,...x])=>`<p class="d">${T(d)}</p>${x.map(s=>`<span class="note">${T(s)}</span>`).join('')}`)(String(v.text).split(' — ')):''}</div><button class="btn" id="tg">${svg('eyeOff')} خبّها</button>`
